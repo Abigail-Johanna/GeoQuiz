@@ -2,55 +2,150 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical" >
-    <TextView
-        android:id="@+id/question_text_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="24dp"
-        android:text="@string/question_australia" />
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 顶部计分和倒计时区域 - 更加突出 -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal" >
+        android:orientation="horizontal"
+        android:background="@drawable/card_background"
+        android:elevation="4dp"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp">
+        
+        <TextView
+            android:id="@+id/score_text_view"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/score_text"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:background="@drawable/border_background"
+            android:padding="12dp"
+            android:gravity="center"
+            android:layout_marginEnd="8dp" />
+            
+        <TextView
+            android:id="@+id/timer_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="10s"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/error"
+            android:background="@drawable/border_background"
+            android:padding="12dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <!-- 问题区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/card_background"
+        android:elevation="4dp"
+        android:padding="32dp"
+        android:gravity="center">
+        
+        <TextView
+            android:id="@+id/question_text_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/question_australia"
+            android:textSize="20sp"
+            android:textColor="@color/primary_text"
+            android:textAlignment="center"
+            android:lineSpacingExtra="8sp" />
+    </LinearLayout>
+
+    <!-- 答案按钮区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+        
         <Button
             android:id="@+id/true_button"
-            style="?android:attr/borderlessButtonStyle"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/true_button" />
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="@color/success"
+            android:text="@string/true_button"
+            android:textColor="@color/white" />
+            
         <Button
             android:id="@+id/false_button"
-            style="?android:attr/borderlessButtonStyle"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/false_button" />
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:backgroundTint="@color/error"
+            android:text="@string/false_button"
+            android:textColor="@color/white" />
     </LinearLayout>
-    <Button
-        android:id="@+id/cheat_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/cheat_button" />
+
+    <!-- 底部按钮区域 -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <ImageButton
-            android:id="@+id/prev_button"
-            android:layout_width="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="8dp">
+        
+        <Button
+            android:id="@+id/home_button"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minWidth="48dp"
-            android:minHeight="48dp"
-            android:contentDescription="@string/prev_button_description"
-            android:src="@drawable/ic_arrow_left" />
-        <ImageButton
-            android:id="@+id/next_button"
-            android:layout_width="wrap_content"
+            android:text="@string/back_to_home"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/warning"
+            android:textColor="@color/white" />
+            
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minWidth="48dp"
-            android:minHeight="48dp"
-            android:contentDescription="@string/next_button_description"
-            android:src="@drawable/ic_arrow_right" />
+            android:orientation="horizontal">
+            
+            <Button
+                android:id="@+id/cheat_button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/cheat_button" />
+                
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:orientation="horizontal">
+                
+                <Button
+                    android:id="@+id/prev_button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="@string/prev_button" />
+                    
+                <Button
+                    android:id="@+id/next_button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/next_button" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>
